@@ -194,3 +194,7 @@ CI 會在 GitHub Actions 執行測試；Release workflow 負責各平台建置�
 [Apache License 2.0](LICENSE)。Copyright © 2026 SanHsien。
 
 本軟體按「現狀」提供，不附帶任何擔保。請尊重著作權、出版商限制與各服務條款。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
