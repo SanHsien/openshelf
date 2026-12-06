@@ -102,6 +102,10 @@ def export(
         f"\n完成：下載 {result.done}、跳過 {result.skipped}、失敗 {result.failed}"
     )
     _print_counts(Manifest.load(cfg.manifest_path), cfg)
+    if result.done > 0:
+        console.print(
+            f"[dim]Done. Saved {result.done} files. Support: https://ko-fi.com/SanHsien[/dim]"
+        )
 
 
 @main.command(help="顯示 manifest 統計，並更新輸出目錄的下載報表。")
