@@ -919,7 +919,8 @@ class MainWindow(QMainWindow):
         box.setInformativeText(
             f"{tr('作者')}：{AUTHOR}<br>"
             f"{tr('授權')}：{LICENSE_NAME}<br>"
-            f"GitHub：<a href='{GITHUB_URL}'>{GITHUB_URL}</a>"
+            f"GitHub：<a href='{GITHUB_URL}'>{GITHUB_URL}</a><br>"
+            "Support：<a href='https://ko-fi.com/SanHsien'>https://ko-fi.com/SanHsien</a>"
         )
         box.setStandardButtons(QMessageBox.Ok)
         box.exec()

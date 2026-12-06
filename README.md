@@ -19,7 +19,7 @@
 
 </div>
 
-![OpenShelf 主畫面](docs/screenshots/main-window.png)
+![OpenShelf 操作示範](docs/screenshots/demo.gif)
 
 OpenShelf 是一個本機執行的 Google Play 圖書匯出工具。你只需在瀏覽器手動登入一次；之後程式會枚舉自己的書庫、判斷每本書可否匯出，並把結果整理成可續傳的 manifest。
 

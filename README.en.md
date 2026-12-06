@@ -19,7 +19,7 @@ DRM-free books → EPUB / PDF · protected books → official `.acsm` for Adobe 
 
 </div>
 
-![OpenShelf main window](docs/screenshots/main-window.png)
+![OpenShelf demo](docs/screenshots/demo.gif)
 
 OpenShelf is a local Google Play Books export tool. You sign in once in a real browser; the app then enumerates your own library, determines what Google allows to be exported, and tracks the result in a resumable manifest.
 
