@@ -17,10 +17,10 @@ from PySide6.QtWidgets import QApplication
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from openshelf.config import Config
-from openshelf.manifest import BookEntry, Manifest, now_iso
-from openshelf.ui import main_window
-from openshelf.ui.i18n import set_language
+from openshelf.config import Config  # noqa: E402
+from openshelf.manifest import BookEntry, Manifest, now_iso  # noqa: E402
+from openshelf.ui import main_window  # noqa: E402
+from openshelf.ui.i18n import set_language  # noqa: E402
 
 
 def _config(base_dir: Path) -> Config:
