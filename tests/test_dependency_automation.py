@@ -146,7 +146,9 @@ class GuardedMergeWorkflowTest(unittest.TestCase):
         self.assertIn("--match-head-commit", content)
         self.assertIn("--squash", content)
         self.assertIn("--delete-branch", content)
-        self.assertIn("@dependabot rebase", content)
+        # github-actions 留言 @dependabot rebase 會被 Dependabot 拒絕（只認有 push 權限的使用者）。
+        self.assertNotIn("@dependabot rebase", content)
+        self.assertIn('gh pr update-branch "$PR_NUMBER"', content)
         self.assertNotIn("actions/checkout", content)
 
     def test_workflow_run_pr_precedes_fallback_queue(self):
