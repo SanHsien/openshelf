@@ -96,9 +96,14 @@ jobs:
             exit 0
           fi
           if [[ "$mergeable" == "CONFLICTING" || "$merge_state" == "DIRTY" || "$merge_state" == "BEHIND" ]]; then
+            # Dependabot 的 rebase 留言指令只接受有 push 權限的使用者；
+            # github-actions 留言會被拒絕。改用 update-branch API 把 main 併進 PR 分支。
             if [[ "$rebase_requested" != "true" ]]; then
-              gh pr edit "$PR_NUMBER" --add-label "dependencies-rebase-requested"
-              gh pr comment "$PR_NUMBER" --body "@dependabot rebase"
+              if gh pr update-branch "$PR_NUMBER"; then
+                gh pr edit "$PR_NUMBER" --add-label "dependencies-rebase-requested"
+              else
+                echo "update-branch 失敗（多半是衝突），交給 Dependabot 自行 rebase，下次 Gate 再試。"
+              fi
             fi
             echo "PR 需依最新 main 重整，等待 synchronize 後重新跑 Gate。"
             exit 0
