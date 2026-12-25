@@ -1,8 +1,8 @@
 {
   "deferrals": {
     "playwright": {
-      "deferredLatest": "1.65.2",
-      "reason": "Floor is 1.65.1. 1.65.2 is a patch release whose only highlight is a Chromium roll to r1255 (159.0.8154.6); OpenShelf uses Playwright only for the one-time local-browser login, which 1.65.1 covers, so no code needs it. Raising the floor alone is not a fix (dependency freshness section of AGENTS.md). Reviewed 2026-11-18."
+      "deferredLatest": "1.66.1",
+      "reason": "Floor is 1.66.0. 1.66.1 only updates the Node.js bundled with the Python driver (26.15.0 to 26.15.1); OpenShelf uses Playwright only for the one-time local-browser login, which 1.66.0 covers, so no code needs it. Raising the floor alone is not a fix (dependency freshness section of AGENTS.md). Reviewed 2026-12-26."
     },
     "ruff": {
       "deferredLatest": "0.17.4",
