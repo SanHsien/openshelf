@@ -75,6 +75,7 @@ class WindowsStoragePermissionsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "登入 ' [test].json"
             path.write_text("{}", encoding="utf-8")
+            literal = "'" + str(path).replace("'", "''") + "'"
             identity = subprocess.run(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
                  "[System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value"],
@@ -82,7 +83,11 @@ class WindowsStoragePermissionsTest(unittest.TestCase):
             ).stdout.strip()
             subprocess.run(["icacls.exe", str(path), "/inheritance:r", "/grant:r", f"*{identity}:F"],
                            check=True, capture_output=True, timeout=10)
-            self.assertIsNone(check_storage_permissions(path))
+            acl = subprocess.run(
+                ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", f"(Get-Acl -LiteralPath {literal}).Sddl"],
+                capture_output=True, text=True, timeout=10,
+            ).stdout
+            self.assertIsNone(check_storage_permissions(path), acl)
             subprocess.run(["icacls.exe", str(path), "/grant", "*S-1-1-0:R"],
                            check=True, capture_output=True, timeout=10)
             self.assertIn("ACL 可能過寬", check_storage_permissions(path))
