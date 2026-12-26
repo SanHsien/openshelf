@@ -31,7 +31,7 @@ class WindowsStoragePermissionsTest(unittest.TestCase):
 
     def test_private_acl(self):
         self.assertIsNone(self.check([self.rule(s) for s in (
-            "S-1-5-21-123", "S-1-5-18", "S-1-5-32-544",
+            "S-1-5-21-123", "S-1-5-18", "S-1-5-32-544", "S-1-3-4",
         )]))
 
     def test_other_readers_warn(self):

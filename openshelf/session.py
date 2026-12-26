@@ -60,7 +60,9 @@ $rules = @($acl.GetAccessRules($true, $true, [System.Security.Principal.Security
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         data = json.loads(result.stdout)
-        trusted = {data["currentUser"], "S-1-5-18", "S-1-5-32-544"}
+        # S-1-3-4（OWNER RIGHTS）只套用在檔案擁有者；擁有者本來就能改權限，不算別人。
+        # Python 3.12.4 起以 mode=0o700 建立的資料夾會帶這一條。
+        trusted = {data["currentUser"], "S-1-5-18", "S-1-5-32-544", "S-1-3-4"}
         # 不模擬群組成員與 Deny 的有效權限；發現其他讀取 Allow 就保守提示。
         broad = data["nullDacl"] or any(
             rule["type"] == 0 and not rule["inheritOnly"]
