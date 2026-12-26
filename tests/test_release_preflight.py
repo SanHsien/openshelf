@@ -82,7 +82,8 @@ class ReleaseWorkflowContractTest(unittest.TestCase):
 
     def test_preflight_job_is_defined(self):
         self.assertIn("preflight:", self.content)
-        self.assertIn("runs-on: ubuntu-latest", self.content)
+        self.assertNotIn("ubuntu", self.content)
+        self.assertNotIn("macos", self.content)
 
     def test_build_windows_depends_on_preflight(self):
         # build-windows 必須依賴 preflight
