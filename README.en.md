@@ -11,7 +11,7 @@ DRM-free books → EPUB / PDF · protected books → official `.acsm` for Adobe 
 [![Release](https://img.shields.io/github/v/release/SanHsien/openshelf?sort=semver)](https://github.com/SanHsien/openshelf/releases/latest)
 [![CI](https://github.com/SanHsien/openshelf/actions/workflows/ci.yml/badge.svg)](https://github.com/SanHsien/openshelf/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#platform-support)
+[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](#platform-support)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
 
@@ -161,8 +161,7 @@ Background and third-party-tool boundaries are documented in [`docs/third-party-
 | Platform | Status |
 |---|---|
 | Windows 10/11 x64 | **Primary validated platform**; installer and portable Releases are provided |
-| macOS | CI builds an `.app`; full real-device validation is not currently claimed |
-| Linux x64 | CI builds an executable; a desktop environment is needed for sign-in; full real-device validation is not currently claimed |
+| macOS, Linux | Not maintained: no prebuilt binaries from the next release on (decided 2026-12-26). Running from source may work but is untested |
 
 The cross-platform core is Python. The GUI uses PySide6, sign-in uses a browser / Playwright, and downloads use `httpx`.
 

@@ -11,7 +11,7 @@
 [![Release](https://img.shields.io/github/v/release/SanHsien/openshelf?sort=semver)](https://github.com/SanHsien/openshelf/releases/latest)
 [![CI](https://github.com/SanHsien/openshelf/actions/workflows/ci.yml/badge.svg)](https://github.com/SanHsien/openshelf/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#平台支援)
+[![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey)](#平台支援)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
 
@@ -161,8 +161,7 @@ openshelf export --force-refresh-acsm
 | 平台 | 狀態 |
 |---|---|
 | Windows 10/11 x64 | **主要驗證平台**；提供安裝程式與可攜 Release |
-| macOS | CI 會建置 `.app`，目前未宣稱完整實機驗收 |
-| Linux x64 | CI 會建置執行檔，需桌面環境完成登入；目前未宣稱完整實機驗收 |
+| macOS、Linux | 不維護：下一版起不再提供執行檔（2026-12-26 決定）；程式碼仍可自行從原始碼執行，未驗證 |
 
 跨平台核心為 Python；GUI 使用 PySide6，登入使用瀏覽器 / Playwright，下載使用 `httpx`。
 

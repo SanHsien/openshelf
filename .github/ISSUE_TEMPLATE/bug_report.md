@@ -23,7 +23,7 @@ assignees: ''
 ```
 
 ## 環境
-- OS：<!-- Windows 11 / macOS 14 / Ubuntu 24.04 … -->
+- OS：<!-- Windows 11 24H2 … -->
 - Python 版本：<!-- python --version -->
 - OpenShelf 版本或 commit：
 - 安裝方式：<!-- pip install -e . / 打包的 exe -->
