@@ -7,6 +7,10 @@ name: CodeQL
 on:
   push:
     branches: ["main"]
+    # 只改文件的推送不跑；PR 不過濾，因為有必過檢查。
+    paths-ignore:
+      - "**/*.md"
+      - tools/upstream_baseline.json
   pull_request:
     branches: ["main"]
   schedule:

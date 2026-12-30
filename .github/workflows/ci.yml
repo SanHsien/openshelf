@@ -4,6 +4,10 @@ name: CI
 on:
   push:
     branches: ["main"]
+    # 只改維護紀錄的推送不跑；PR 不過濾，因為有必過檢查。
+    paths-ignore:
+      - AGENTS.md
+      - ROADMAP.md
   pull_request:
     branches: ["main"]
 
